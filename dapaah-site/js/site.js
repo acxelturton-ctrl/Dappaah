@@ -1,0 +1,61 @@
+{
+  // Header: solid background after scrolling, mobile menu toggle
+  const top = document.querySelector('.top');
+  const onScroll = () => top.classList.toggle('solid', scrollY > 40);
+  onScroll(); addEventListener('scroll', onScroll, { passive: true });
+  const menu = top.querySelector('.menu');
+  menu.addEventListener('click', () => {
+    const open = top.classList.toggle('open');
+    menu.setAttribute('aria-expanded', open);
+    menu.textContent = open ? 'Close' : 'Menu';
+  });
+
+  // Selected work filters
+  const btns = document.querySelectorAll('.filters button');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.querySelectorAll('.cards.all .card').forEach(c => { c.hidden = b.dataset.f !== 'All' && c.dataset.k !== b.dataset.f; });
+  }));
+
+  // Contact form: preselect inquiry type from ?type=, honeypot, submit to endpoint
+  const form = document.getElementById('contact');
+  if (form) {
+    const want = new URLSearchParams(location.search).get('type');
+    const sel = form.querySelector('#f-type');
+    if (want) [...sel.options].forEach(o => { if (o.text === want) sel.value = o.value; });
+    const msg = form.querySelector('.form-msg');
+    form.addEventListener('submit', async ev => {
+      ev.preventDefault();
+      if (form.website.value) return;  // bot
+      if (!form.checkValidity()) { msg.textContent = 'Please add your name, a valid email and a few project details.'; return; }
+      const url = form.dataset.endpoint;
+      if (!url) { msg.textContent = 'The form isn\'t connected yet. Please email us directly for now.'; return; }
+      try {
+        const r = await fetch(url, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!r.ok) throw 0;
+        form.reset(); msg.textContent = 'Thank you. We\'ll be in touch soon.';
+      } catch { msg.textContent = 'That didn\'t send. Please try again or email us directly.'; }
+    });
+  }
+}
+{
+  // Size the Chrome Heart stage like object-fit: cover, so overlays stay pinned to the artwork.
+  const bg = document.querySelector('.hero-bg'), st = bg && bg.querySelector('.stage');
+  if (st) {
+    const fit = () => {
+      const w = bg.clientWidth, h = bg.clientHeight, s = Math.max(w, h);
+      st.style.width = s + 'px';
+      st.style.left = (w - s) * (innerWidth > 700 ? .5 : .55) + 'px';
+      st.style.top = (h - s) * .42 + 'px';
+    };
+    const heroRO = new ResizeObserver(fit); heroRO.observe(bg); fit();
+  }
+}
+{
+  // Click-to-play video embeds (keeps pages fast until someone presses play)
+  document.querySelectorAll('.vid button').forEach(b => b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = b.dataset.src; f.title = 'Video'; f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true;
+    b.replaceWith(f);
+  }));
+}
