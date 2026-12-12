@@ -234,3 +234,17 @@ a.past{display:grid}
 .two:not(.contact)>h2{margin:0 0 clamp(20px,2.4vw,32px)}
 .two:not(.contact)>:not(h2){max-width:880px}
 .band+.band{padding-top:0}
+
+/* hero title size, bigger logo, nav clear of the heart art */
+.hero h1{font-size:clamp(40px,5.6vw,92px);max-width:14ch}
+.mark img{width:clamp(170px,15vw,230px)}
+@media(min-width:701px){.hero::after{background:linear-gradient(180deg,#0a0a0a 0%,rgba(10,10,10,.85) 9%,rgba(10,10,10,0) 24%),linear-gradient(90deg,#0a0a0a 0%,#0a0a0a 36%,rgba(10,10,10,.55) 52%,rgba(10,10,10,0) 75%),linear-gradient(0deg,#0a0a0a 0%,transparent 30%)}}
+@media(max-width:700px){
+.mark img{width:150px}
+.top{padding:12px 20px}
+.hero{min-height:auto;padding-top:96px;padding-bottom:40px}
+.hero h1{font-size:clamp(36px,10.5vw,52px);max-width:none}
+.hero .lede{font-size:17px}
+.hero::after{background:linear-gradient(180deg,#0a0a0a 0%,rgba(10,10,10,.6) 18%,rgba(10,10,10,.55) 45%,#0a0a0a 92%)}
+.hero .actions .btn{flex:1 1 auto;justify-content:center}
+}
