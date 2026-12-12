@@ -219,3 +219,6 @@ a.past{display:grid}
 .lb[hidden]{display:none}
 .lb video{max-width:100%;max-height:100%;background:#000}
 .lb .x{position:absolute;top:12px;right:16px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #555;background:none;color:var(--ink);font:500 15px var(--f);cursor:pointer}
+/* rounded corners on all pictures and videos */
+.media,.clip-btn,.vid,.vid-empty{border-radius:14px;overflow:hidden;isolation:isolate}
+.lb video{border-radius:10px}
