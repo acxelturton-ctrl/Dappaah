@@ -222,3 +222,10 @@ a.past{display:grid}
 /* rounded corners on all pictures and videos */
 .media,.clip-btn,.vid,.vid-empty{border-radius:14px;overflow:hidden;isolation:isolate}
 .lb video{border-radius:10px}
+/* Keep the Chrome Heart alive even when the device asks for reduced motion:
+   the small heartbeat, glow and ECG trace keep running; the big zoom and scan line stay off. */
+@media(prefers-reduced-motion:reduce){
+.beat{animation:beat .833s infinite!important}
+.glow{animation:glow .833s infinite!important}
+.ecg path{animation:trace 1.666s linear infinite!important}
+}

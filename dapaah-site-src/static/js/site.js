@@ -63,7 +63,7 @@
   // Video snippets: pause off-screen; tap opens the full video with sound in a lightbox
   const clips = document.querySelectorAll('.clip video');
   if (clips.length) {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = false; // snippets are short, silent previews: play them even with reduced motion on (client request)
     const clipIO = new IntersectionObserver(es => es.forEach(en => {
       if (en.isIntersecting && !reduce) en.target.play().catch(() => {}); else en.target.pause();
     }), { threshold: .25 });
