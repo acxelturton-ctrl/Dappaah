@@ -21,7 +21,7 @@ C = {
     "owner": "Keenan Danso-Dapaah",
     "domain": "https://www.dapaahmanagement.com",   # placeholder until the real domain is confirmed
     "email": "hello@dapaahmanagement.com",          # placeholder inquiry email
-    "city": "",                                       # e.g. "London": used in titles, copy and schema when set
+    "city": "Toronto",                                       # e.g. "London": used in titles, copy and schema when set
     "currency": "$",                                  # used in the budget ranges on the contact form
     "socials": {"Instagram": "", "TikTok": "", "LinkedIn": "", "YouTube": ""},
     "tagline": "Where talent meets opportunity.",
@@ -36,13 +36,18 @@ ABOUT = [
 ]
 
 TEAM = [  # actual team members only; leave unfilled roles out
-    {"name": "Keenan Danso-Dapaah", "role": "Founder", "bio": "", "img": ""},
+    {"name": "Keenan Danso-Dapaah", "role": "Founder & CEO", "bio": "", "img": ""},
 ]
 
 FOUNDER = {
-    "title": "Founder, talent manager and creative director",
-    "intro": "Keenan founded Dapaah Management to give artists, creators and athletes a hands-on partner for their careers. He manages talent, directs the creative and styles the looks himself.",
-    "bio": [],          # paragraphs from Keenan's biography go here
+    "title": "Founder & CEO, Dapaah Management",
+    "intro": "A Toronto entrepreneur with Ghanaian roots, and the person behind Dapaah Management. He manages talent, shapes the creative and styles the looks himself.",
+    "bio": [
+        "Keenan Danso-Dapaah is a Toronto entrepreneur with Ghanaian roots. He has spent a lot of his life with his back against the wall, and it taught him to be resourceful, to keep going, and to believe things can work out even when they don't look like they will.",
+        "That is where his mindset comes from. Where other people see limits, Keenan sees openings. He cares about real relationships, he opens doors that weren't there before, and he has a habit of making the unlikely happen.",
+        "Music, fashion, sports and culture have always pulled him in, and they are the reason Dapaah Management exists. He built it on a simple idea: talent deserves more than representation. It deserves someone who actually believes in it.",
+        "Keenan doesn't measure success by what he collects for himself. He measures it by the opportunities he creates, the people he lifts up and the impact that lasts long after the moment has passed.",
+    ],
     "img": "founder/keenan",  # main portrait
     "gallery": ["", "", ""],  # more photos of Keenan
     "roles": ["Talent management", "Creative direction", "Styling and image development", "Brand partnerships"],
