@@ -229,3 +229,8 @@ a.past{display:grid}
 .glow{animation:glow .833s infinite!important}
 .ecg path{animation:trace 1.666s linear infinite!important}
 }
+/* Stacked sections: heading on top, content directly underneath, one shared left edge */
+.two:not(.contact){display:block}
+.two:not(.contact)>h2{margin:0 0 clamp(20px,2.4vw,32px)}
+.two:not(.contact)>:not(h2){max-width:880px}
+.band+.band{padding-top:0}
