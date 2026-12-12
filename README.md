@@ -30,3 +30,7 @@ Then open http://localhost:8000.
 ## Adding an image
 
 Put responsive copies in `dapaah-site-src/static/assets/<folder>/` named `<name>-700.webp`, `<name>-1200.webp` and `<name>-1200.jpg`, then set `"img": "<folder>/<name>"` in `build.py` and rebuild.
+
+## Adding a video
+
+Needs `ffmpeg`. Run `python3 dapaah-site-src/video.py <input-file> <name> [snippet_start_seconds]`. It writes a poster, an 8 s silent snippet and a full web version (around 22 MB, under the 25 MiB Cloudflare Workers asset limit) to `dapaah-site-src/static/assets/video/`. Then add `{"src": "video/<name>", "title": "..."}` to that person's `videos` list in `build.py` and rebuild.
