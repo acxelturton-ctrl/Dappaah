@@ -110,7 +110,7 @@ TALENT = [  # current roster; confirm public representation and permissions befo
     {"slug": "jem", "name": "JEM", "role": "Artist management & creative direction", "img": "talent/jem",
      "about": "Recording artist managed by Dapaah Management, with creative direction and production on his music videos.",
      "we_do": ["Artist management", "Music video creative direction", "Production", "Release strategy"],
-     "videos": ["https://drive.google.com/file/d/1x4u0onoiFL9otuhWijPNmGvJo8jeIzv5/view"], "socials": {"Instagram": "https://www.instagram.com/jjjjem/"}},
+     "videos": [], "socials": {"Instagram": "https://www.instagram.com/jjjjem/"}},
     {"slug": "connor", "name": "connor.", "role": "Artist management & visual production", "img": "work/chrome-heart",
      "about": "Recording artist managed by Dapaah Management, including the visual world around his releases, starting with Chrome Heart.",
      "we_do": ["Artist management", "AI visuals", "Cover art and creative direction", "Release visuals"], "videos": [], "socials": {"Instagram": "https://www.instagram.com/connor.makesmusic/"}},
@@ -290,27 +290,19 @@ def talent_cards(prefix):
         f'<h3>{e(t["name"])}</h3><p>{e(t["role"])}</p><span class="go">View profile &rarr;</span></a>' for t in TALENT) + "</div>"
 
 
-def video_block(t):
-    if not t["videos"]:
-        return '<div class="vids"><div class="ph vid-empty"><span>Videos coming soon</span></div></div>'
+def video_block(t, prefix="../"):
+    """Self-hosted videos: {"src": "video/<name>", "title": "..."} made with video.py.
+    Each shows its poster, autoplays a muted looping snippet, and opens the full video with sound on tap."""
+    vids = [v for v in t["videos"] if isinstance(v, dict)]
+    if not vids:
+        return '<p class="sub">Videos are on the way.</p>'
     out = []
-    for u in t["videos"]:
-        if not u.startswith("http"):  # self-hosted: "video/<name>" -> assets/video/<name>.mp4 (+ .jpg poster)
-            out.append(f'<div class="vid"><video controls playsinline preload="metadata" poster="../assets/{e(u)}.jpg"><source src="../assets/{e(u)}.mp4" type="video/mp4"></video></div>')
-            continue
-        if "youtu" in u:
-            vid = u.rstrip("/").split("v=")[-1].split("&")[0].split("/")[-1]
-            src, where_ = f"https://www.youtube-nocookie.com/embed/{vid}?autoplay=1", "YouTube"
-        elif "drive.google.com/file/d/" in u:
-            fid = u.split("/file/d/")[1].split("/")[0]
-            src, where_ = f"https://drive.google.com/file/d/{fid}/preview", "Google Drive"
-        elif "vimeo" in u:
-            vid = u.rstrip("/").split("/")[-1]
-            src, where_ = f"https://player.vimeo.com/video/{vid}?autoplay=1", "Vimeo"
-        else:
-            src, where_ = u, "the web"
-        out.append(f'<div class="vid"><button type="button" data-src="{e(src)}" aria-label="Play video">Play</button><a href="{e(u)}" rel="noopener">Watch on {where_}</a></div>')
-    return '<div class="vids">' + "".join(out) + "</div>"
+    for v in vids:
+        b = f'{prefix}assets/{e(v["src"])}'
+        out.append(f'<figure class="clip"><button type="button" class="clip-btn" data-full="{b}.mp4" data-title="{e(v["title"])}" aria-label="Play {e(v["title"])} with sound">'
+                   f'<video muted autoplay loop playsinline preload="metadata" poster="{b}.jpg"><source src="{b}-snippet.mp4" type="video/mp4"></video>'
+                   f'<span class="play" aria-hidden="true">Play</span></button><figcaption>{e(v["title"])}</figcaption></figure>')
+    return '<div class="clips">' + "".join(out) + "</div>"
 
 
 def profile(t, former=False):

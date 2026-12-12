@@ -59,3 +59,27 @@
     b.replaceWith(f);
   }));
 }
+{
+  // Video snippets: pause off-screen; tap opens the full video with sound in a lightbox
+  const clips = document.querySelectorAll('.clip video');
+  if (clips.length) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clipIO = new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting && !reduce) en.target.play().catch(() => {}); else en.target.pause();
+    }), { threshold: .25 });
+    clips.forEach(v => { if (reduce) v.removeAttribute('autoplay'); clipIO.observe(v); });
+    const lb = document.createElement('div');
+    lb.className = 'lb'; lb.hidden = true; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
+    lb.innerHTML = '<button class="x" type="button">Close</button><video controls playsinline></video>';
+    document.body.append(lb);
+    const full = lb.querySelector('video');
+    const close = () => { full.pause(); full.removeAttribute('src'); full.load(); lb.hidden = true; };
+    lb.querySelector('.x').addEventListener('click', close);
+    lb.addEventListener('click', ev => { if (ev.target === lb) close(); });
+    addEventListener('keydown', ev => { if (ev.key === 'Escape' && !lb.hidden) close(); });
+    document.querySelectorAll('.clip-btn').forEach(b => b.addEventListener('click', () => {
+      full.src = b.dataset.full; full.setAttribute('aria-label', b.dataset.title);
+      lb.hidden = false; full.play().catch(() => {});
+    }));
+  }
+}
