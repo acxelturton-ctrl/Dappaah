@@ -361,7 +361,6 @@ def build():
 </div>
 </section>
 <section class="band wrap"><div class="split"><h2>What we do</h2><a class="link" href="services.html">All services &rarr;</a></div>{svc_cards("")}</section>
-<section class="band wrap"><div class="split"><h2>Selected work</h2><a class="link" href="work.html">View all work &rarr;</a></div>{work_cards("", WORK[:3])}</section>
 <section class="band wrap"><div class="split"><h2>Our talent</h2><a class="link" href="talent.html">Meet the roster &rarr;</a></div>{talent_cards("")}</section>
 <section class="band char"><div class="wrap"><div class="split"><h2>Selected styling</h2><span class="links"><a class="link" href="styling.html">View styling portfolio &rarr;</a><a class="link" href="contact.html?type=Styling">Inquire &rarr;</a></span></div>{styling_cards("")}</div></section>
 <section class="band wrap statement"><p class="huge">We believe in building careers, <span class="em">not just moments.</span></p><a class="link" href="about.html">About the agency &rarr;</a></section>''',
