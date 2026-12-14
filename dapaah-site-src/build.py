@@ -121,7 +121,7 @@ TALENT = [  # current roster; confirm public representation and permissions befo
 ]
 
 PAST = [
-    {"slug": "mookie-moodz", "name": "Mookie Moodz", "org": "House of Laughter Entertainment", "role": "Former talent management client", "img": "",
+    {"slug": "mookie-moodz", "name": "Mookie Moodz", "org": "House of Laughter Entertainment", "role": "Former talent management client", "img": "talent/mookie-moodz",
      "text": "Dapaah Management supported his development as a digital content creator and livestream personality through management, brand outreach, opportunity development and content production.",
      "we_do": ["Talent management", "Brand outreach", "Opportunity development", "Content production"], "videos": [], "socials": {}},
 ]
