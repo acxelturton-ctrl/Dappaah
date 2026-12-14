@@ -274,3 +274,7 @@ a.past{display:grid}
 }
 @media(min-width:701px){.has-collage .hero-bg{top:104px;bottom:24px;right:max(5vw,16px);border-radius:14px}.has-collage h1{font-size:clamp(40px,4.4vw,80px)}}
 .look .media.wide{aspect-ratio:4/5}.look .media img{object-position:50% 12%}
+.mark{transition:opacity .35s}
+.home-top:not(.past-hero):not(.open) .mark{opacity:0;visibility:hidden}
+.home-top:not(.past-hero){justify-content:flex-end}
+@media(max-width:700px){.home-top:not(.past-hero) .mark{position:absolute}}

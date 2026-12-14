@@ -83,3 +83,12 @@
     }));
   }
 }
+{
+  // Homepage: the collage carries the logo, so the header logo waits until the hero has scrolled away
+  const hero = document.querySelector('.has-collage'), bar = document.querySelector('.top');
+  if (hero && bar) {
+    bar.classList.add('home-top');
+    const upd = () => bar.classList.toggle('past-hero', hero.getBoundingClientRect().bottom < 90);
+    addEventListener('scroll', upd, { passive: true }); upd();
+  }
+}
