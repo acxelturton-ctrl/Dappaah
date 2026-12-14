@@ -257,3 +257,20 @@ a.past{display:grid}
 .top nav .btn{min-height:48px;padding:10px 24px;font-size:16px}
 }
 .menu{font-size:16px;min-height:46px;border-color:#888}
+
+/* homepage collage hero (replaces the live Chrome Heart) */
+.hero-bg.collage img{object-fit:cover;object-position:center;animation:none}
+@media(min-width:701px){
+.has-collage .hero-bg{width:min(58%,1000px)}
+.has-collage::after{background:linear-gradient(90deg,#0a0a0a 0%,#0a0a0a 40%,rgba(10,10,10,.6) 48%,rgba(10,10,10,0) 60%),linear-gradient(0deg,#0a0a0a 0%,transparent 22%),linear-gradient(180deg,#0a0a0a 0%,transparent 14%)!important}
+.has-collage .hero-in{padding-bottom:clamp(40px,6vw,90px)}
+.has-collage h1{max-width:11ch}
+}
+@media(max-width:700px){
+.has-collage{padding-top:76px}
+.has-collage .hero-bg{position:relative;inset:auto;width:auto;height:auto;margin:0 20px 28px;border-radius:14px;overflow:hidden}
+.has-collage .hero-bg img{height:auto;aspect-ratio:1182/1330}
+.has-collage::after{display:none}
+}
+@media(min-width:701px){.has-collage .hero-bg{top:104px;bottom:24px;right:max(5vw,16px);border-radius:14px}.has-collage h1{font-size:clamp(40px,4.4vw,80px)}}
+.look .media.wide{aspect-ratio:4/5}.look .media img{object-position:50% 12%}

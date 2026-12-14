@@ -111,7 +111,7 @@ TALENT = [  # current roster; confirm public representation and permissions befo
      "about": "Recording artist managed by Dapaah Management, with creative direction and production on his music videos.",
      "we_do": ["Artist management", "Music video creative direction", "Production", "Release strategy"],
      "videos": [], "socials": {"Instagram": "https://www.instagram.com/jjjjem/"}},
-    {"slug": "connor", "name": "connor.", "role": "Artist management & visual production", "img": "work/chrome-heart",
+    {"slug": "connor", "name": "connor.", "role": "Artist management & visual production", "img": "talent/connor-portrait",
      "about": "Recording artist managed by Dapaah Management, including the visual world around his releases, starting with Chrome Heart.",
      "we_do": ["Artist management", "AI visuals", "Cover art and creative direction", "Release visuals"], "videos": [], "socials": {"Instagram": "https://www.instagram.com/connor.makesmusic/"}},
     {"slug": "jmaegotmeright", "name": "jmaeGotMeRight", "role": "Fitness coach. Brand development & content strategy", "img": "talent/jmae-portrait",
@@ -127,8 +127,8 @@ PAST = [
 ]
 
 STYLING = [  # styling credits only; do not imply management or endorsement
-    {"name": "Frances Tiafoe", "role": "Professional tennis athlete", "credit": "Athlete styling", "img": ""},
-    {"name": "Nick Kyrgios", "role": "Professional tennis athlete", "credit": "Athlete styling", "img": ""},
+    {"name": "Frances Tiafoe", "role": "Professional tennis athlete", "credit": "Athlete styling", "img": "styling/tiafoe"},
+    {"name": "Nick Kyrgios", "role": "Professional tennis athlete", "credit": "Athlete styling", "img": "styling/kyrgios"},
 ]
 
 WORK = [
@@ -143,7 +143,7 @@ WORK = [
      "contribution": "Branding and development", "img": "work/get-right-club", "natural": True,
      "text": "The Get Right Club is JMAE's personal training and nutrition programme: two coaching packages, Get Right and Stay Right, built around training, nutrition, progress, accountability and community. Dapaah Management supports the brand and its growth."},
     {"slug": "athlete-styling", "title": "Athlete styling portfolio", "client": "Professional athletes", "kind": "Styling",
-     "contribution": "Fashion and styling", "img": "", "text": "Selected athlete styling: tunnel fits, event looks and editorial wardrobe."},
+     "contribution": "Fashion and styling", "img": "styling/tiafoe", "text": "Selected athlete styling: tunnel fits, event looks and editorial wardrobe."},
     {"slug": "music-release-campaigns", "title": "Music release campaigns", "client": "Managed artists", "kind": "Management",
      "contribution": "Artist development", "img": "", "text": "Release strategy and campaign rollouts for managed artists."},
 ]
@@ -329,7 +329,7 @@ def profile(t, former=False):
 
 def styling_cards(prefix):
     return '<div class="duo">' + "".join(
-        f'<article class="look"><div class="media wide">{pic(s["img"], "Styling photo of " + s["name"] + " to come", prefix)}</div>'
+        f'<article class="look"><div class="media wide">{pic(s["img"], s["name"] + (" on court" if s["img"] else " styling photo to come"), prefix)}</div>'
         f'<h3>{e(s["name"])}</h3><p>{e(s["role"])}. {e(s["credit"])}.</p></article>' for s in STYLING) + "</div>"
 
 
@@ -351,18 +351,14 @@ def build():
     h1 = "<br>".join(e(x) for x in parts[:-1]) + f'<br><span class="em">{e(parts[-1])}</span>'
     page("index.html", f"{C['brand']}: talent management and creative agency{w}",
          f"{C['brand']} is an independent talent management and creative agency{w} for artists, influencers and athletes: management, creative direction, brand partnerships and styling.",
-         f'''<section class="hero">
-<div class="hero-bg" aria-hidden="true"><div class="stage">{pic("work/chrome-heart", "", "", eager=True)}
-<div class="beat">{pic("work/chrome-heart", "", "")}</div><div class="glow"></div>
-<svg class="ecg" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path pathLength="100" d="M716 174 H758 L766 168 L774 174 H788 L796 182 L806 126 L816 204 L824 174 H846 L858 162 L872 174 H904 L912 182 L922 126 L932 204 L940 174 H966"/></svg>
-<div class="scan"></div></div></div>
+         f'''<section class="hero has-collage">
+<div class="hero-bg collage">{pic("brand/home-collage", C["brand"] + " collage of talent, studio and creative work around the logo", "", eager=True)}</div>
 <div class="hero-in wrap">
 <p class="kicker">Independent talent management and creative agency{e(w)}</p>
 <h1>{h1}</h1>
 <p class="lede">{e(C["intro"])}</p>
 <div class="actions"><a class="btn light" href="work.html">Explore our work</a><a class="btn ghost" href="contact.html">Work with us</a></div>
 </div>
-<p class="credit wrap">Chrome Heart for connor. Creative direction by {e(C["brand"])}.</p>
 </section>
 <section class="band wrap"><div class="split"><h2>What we do</h2><a class="link" href="services.html">All services &rarr;</a></div>{svc_cards("")}</section>
 <section class="band wrap"><div class="split"><h2>Selected work</h2><a class="link" href="work.html">View all work &rarr;</a></div>{work_cards("", WORK[:3])}</section>
